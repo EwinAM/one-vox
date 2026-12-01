@@ -8,9 +8,9 @@
 
 <img src="docs/screenshot.png" width="360" alt="OneVox plugin screenshot">
 
-[**⬇ Download for Windows (VST3)**](https://github.com/EwinAM/one-vox/releases/latest)
+[**⬇ Download for Windows & Mac**](https://github.com/EwinAM/one-vox/releases/latest)
 
-`VST3` · `Windows 64-bit` · `Free` · `v1.0`
+`VST3` · `AU` · `Windows 64-bit` · `macOS (Intel + Apple Silicon)` · `Free` · `v1.0`
 
 </div>
 
@@ -50,6 +50,16 @@ Input → Gate → Compressor → Body (low-mid + tube) → Auto gain → Gain �
 3. Rescan plugins in your DAW (Cubase: *Studio > VST Plug-in Manager > Rescan*).
 4. Find **OneVox** under *Effects > Dynamics*.
 
+## Install (Mac)
+
+1. Download the Mac zip from [**Releases**](https://github.com/EwinAM/one-vox/releases/latest) and unzip it.
+2. Copy `OneVox.component` to `~/Library/Audio/Plug-Ins/Components` (Logic / GarageBand) and `OneVox.vst3` to `~/Library/Audio/Plug-Ins/VST3`.
+3. The plugin isn't Apple-notarized, so run this once in Terminal:
+   ```bash
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/OneVox.component ~/Library/Audio/Plug-Ins/VST3/OneVox.vst3
+   ```
+4. Rescan plugins in your DAW. In Logic: *Settings > Plug-in Manager > Reset & Rescan Selection*.
+
 ## Quick start
 
 1. Put OneVox on your vocal track.
@@ -62,11 +72,16 @@ Input → Gate → Compressor → Body (low-mid + tube) → Auto gain → Gain �
 ## Build from source
 
 ```bash
+# Windows
 cmake -B build -A x64
 cmake --build build --config Release --target OneVox_VST3
+
+# Mac
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target OneVox_AU OneVox_VST3
 ```
 
-JUCE 7.0.12 is downloaded automatically. Every push to `main` builds the Windows VST3 with GitHub Actions;
+JUCE 7.0.12 is downloaded automatically. Every push to `main` builds Windows (VST3) and Mac (AU + VST3, universal) with GitHub Actions;
 tagging `v*` publishes a release.
 
 ---

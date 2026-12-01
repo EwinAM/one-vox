@@ -1,0 +1,23 @@
+ONEVOX v1.0 - One-fader vocal compressor (Mac: AU + VST3, Intel and Apple Silicon)
+
+INSTALL
+1. Copy "OneVox.component" (AU, for Logic Pro / GarageBand) to:
+   ~/Library/Audio/Plug-Ins/Components
+   Copy "OneVox.vst3" (for Cubase, Ableton, FL Studio, Reaper...) to:
+   ~/Library/Audio/Plug-Ins/VST3
+   (In Finder: Go > Go to Folder..., paste the path.)
+
+2. The plugin is not signed with an Apple Developer account, so macOS blocks it
+   the first time. Open Terminal and paste this once:
+
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/OneVox.component ~/Library/Audio/Plug-Ins/VST3/OneVox.vst3
+
+3. Open your DAW and rescan plugins. In Logic Pro, if OneVox does not show up:
+   Logic Pro > Settings > Plug-in Manager > select "OneVox" > Reset & Rescan Selection.
+4. Find it under Audio Units > Ewin > OneVox (or Dynamics in VST3 hosts).
+
+HOW TO USE
+- COMP: drag the white line down for more compression. The red block shows how hard it hits.
+- Auto gain is built in and goes LOUDER as you compress deeper. Pull GAIN down to match.
+- GATE: all the way down is off. Raise it until noise between phrases is muted.
+- Shift-drag for fine control, double-click to reset. Tips switch turns tooltips off.

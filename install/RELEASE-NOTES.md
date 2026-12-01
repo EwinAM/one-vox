@@ -10,3 +10,5 @@ First release of OneVox, a one-fader vocal compressor inspired by Waves Renaissa
 - A/B, presets, English tooltips with a Tips switch, resizable window
 
 **Install (Windows):** unzip, copy `OneVox.vst3` to `C:\Program Files\Common Files\VST3`, rescan in your DAW.
+
+**Install (Mac):** copy `OneVox.component` to `~/Library/Audio/Plug-Ins/Components` and `OneVox.vst3` to `~/Library/Audio/Plug-Ins/VST3`, then run the `xattr` command from INSTALL-Mac.txt once.

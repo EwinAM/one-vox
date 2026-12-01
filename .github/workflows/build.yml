@@ -32,10 +32,45 @@ jobs:
           name: OneVox-v1.0-Windows-VST3
           path: dist/OneVox-v1.0-Windows-VST3.zip
 
+  macos:
+    name: macOS (AU + VST3, Universal)
+    runs-on: macos-latest
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "10.13"
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --target OneVox_AU OneVox_VST3 --parallel
+      - name: Sign (ad-hoc)
+        run: |
+          codesign --force --deep --sign - "build/OneVox_artefacts/Release/AU/OneVox.component"
+          codesign --force --deep --sign - "build/OneVox_artefacts/Release/VST3/OneVox.vst3"
+          lipo -info "build/OneVox_artefacts/Release/AU/OneVox.component/Contents/MacOS/OneVox"
+      - name: Validate AU with auval
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "build/OneVox_artefacts/Release/AU/OneVox.component" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar 2>/dev/null || true
+          sleep 2
+          auval -strict -v aufx OnVx Ewin
+      - name: Package
+        run: |
+          mkdir -p "dist/OneVox-v1.0-Mac"
+          cp -R "build/OneVox_artefacts/Release/AU/OneVox.component" "dist/OneVox-v1.0-Mac/"
+          cp -R "build/OneVox_artefacts/Release/VST3/OneVox.vst3" "dist/OneVox-v1.0-Mac/"
+          cp install/INSTALL-Mac.txt "dist/OneVox-v1.0-Mac/"
+          cd dist && ditto -c -k --sequesterRsrc --keepParent "OneVox-v1.0-Mac" "OneVox-v1.0-Mac-AU-VST3.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OneVox-v1.0-Mac-AU-VST3
+          path: dist/OneVox-v1.0-Mac-AU-VST3.zip
+
   release:
     name: Attach to release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [windows]
+    needs: [windows, macos]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

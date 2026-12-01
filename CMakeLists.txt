@@ -27,7 +27,8 @@ juce_add_plugin(OneVox
     BUNDLE_ID "com.ewin.onevox"
     PLUGIN_MANUFACTURER_CODE Ewin
     PLUGIN_CODE OnVx
-    FORMATS VST3
+    FORMATS VST3 AU
+    AU_MAIN_TYPE kAudioUnitType_Effect
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE
