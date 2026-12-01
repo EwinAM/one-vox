@@ -1,0 +1,22 @@
+ONEVOX v1.0 - One-fader vocal compressor (VST3, Windows 64-bit)
+
+INSTALL
+1. Copy the "OneVox.vst3" folder to:
+   C:\Program Files\Common Files\VST3
+2. Rescan plugins in your DAW (in Cubase: Studio > VST Plug-in Manager > Rescan),
+   or just restart the DAW.
+3. "OneVox" appears under Effects > Dynamics.
+
+HOW TO USE
+- COMP: drag the white line (or anywhere in the window) down for more compression.
+  The red block shows how hard it is hitting.
+- Auto gain is built in and goes LOUDER as you compress deeper. Pull GAIN down to match.
+- GATE: all the way down is off. Raise it until noise and breaths between phrases are muted.
+  The blue bar inside shows your input level.
+- A soft clipper at the very end keeps peaks from clipping.
+
+TIPS
+- Drag a fader up or down. Hold Shift for fine control. Double-click to reset.
+- Hover over any control for a short explanation. The Tips switch turns these off.
+- A/B compares two settings. Preset gives quick starting points.
+- Drag the bottom-right corner to resize the window (80% to 300%).

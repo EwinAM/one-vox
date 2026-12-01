@@ -1,0 +1,56 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows (VST3)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure
+        run: cmake -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release --target OneVox_VST3 --parallel
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/OneVox-v1.0-Windows | Out-Null
+          Copy-Item -Recurse "build/OneVox_artefacts/Release/VST3/OneVox.vst3" dist/OneVox-v1.0-Windows/
+          Copy-Item install/INSTALL-Windows.txt dist/OneVox-v1.0-Windows/
+          Compress-Archive -Path dist/OneVox-v1.0-Windows -DestinationPath dist/OneVox-v1.0-Windows-VST3.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OneVox-v1.0-Windows-VST3
+          path: dist/OneVox-v1.0-Windows-VST3.zip
+
+  release:
+    name: Attach to release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" artifacts/*.zip --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" artifacts/*.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "OneVox ${TAG#v}" --notes-file install/RELEASE-NOTES.md
+          fi
